@@ -1,0 +1,85 @@
+{
+    "info": {
+        "name": "Products",
+        "_postman_id": "12345-67890",
+        "description": "Postman collection for Products microservice",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "List Products",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url_products}}",
+                    "host": [
+                        "{{base_url_products}}"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Product by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url_products}}/1",
+                    "host": [
+                        "{{base_url_products}}"
+                    ],
+                    "path": [
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Create Product",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Laptop Gaming\",\n    \"description\": \"Laptop potente para juegos\",\n    \"price\": 1500.0,\n    \"stock\": 10\n}"
+                },
+                "url": {
+                    "raw": "{{base_url_products}}",
+                    "host": [
+                        "{{base_url_products}}"
+                    ]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url_products",
+            "value": "http://localhost:8081/api/products"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ]
+}
